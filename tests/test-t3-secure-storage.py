@@ -72,9 +72,9 @@ class T3SecureStorage(unittest.TestCase):
         self.assertTrue(result["arm"]["url"].endswith("-arm64.AppImage"))
         self.assertTrue(result["x64"]["url"].endswith("-x86_64.AppImage"))
         self.assertEqual(result["arm"]["outputHash"],
-                         "sha256-agBNXaVi7CXRR930rld+1m49BStolU5FWheCl6g72Po=")
+                         "sha256-RxVureTT6MY1VU+FmlkOFWFNY7bZeS3XaEveyuNl7EE=")
         self.assertEqual(result["x64"]["outputHash"],
-                         "sha256-ZrkVUVcd9tKbVctZApXt9BHP+WyVqP6z9Bw8pZXXIuI=")
+                         "sha256-2sG76ek8Gl+wlCMyvvqZhZf2oIYjKod2bvXYI1pE9W0=")
         self.assertIn("t3-code", result["homePackages"])
         self.assertIn("seahorse", result["homePackages"])
         self.assertIn("gnome-keyring", result["dbusPackages"])
