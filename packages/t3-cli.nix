@@ -37,17 +37,17 @@ let
     if stdenvNoCC.hostPlatform.isAarch64 then
       {
         arch = "arm64";
-        sha256 = "c553c17db07030d032808989427db5022bf04027ebcec2218c69fb1a5fa1377f";
+        sha256 = "33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af";
       }
     else
       {
         arch = "x64";
-        sha256 = "64e0f8446d3f618b157d4e5a0a6808ab3c8bf1a1b3e44eab3100e554be05e5d7";
+        sha256 = "fa7dac81fc43fe23a0fca9aff1dfbbd3aee1c34de8081a5c3055246153ced0d2";
       };
 in
 stdenvNoCC.mkDerivation rec {
   pname = "t3-cli";
-  version = "0.1.13";
+  version = "0.1.14";
 
   src = fetchurl {
     url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/t3-${version}-linux-${release.arch}.tar.gz";

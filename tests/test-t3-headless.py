@@ -92,10 +92,10 @@ mock_fuser() { return "${TEST_BUSY:-1}"; }
         ], cwd=REPO, text=True, timeout=240))
         self.assertTrue(result["arm"]["url"].endswith("-linux-arm64.tar.gz"))
         self.assertEqual(result["arm"]["outputHash"],
-                         "c553c17db07030d032808989427db5022bf04027ebcec2218c69fb1a5fa1377f")
+                         "33044030a98677fd09fc47eb2ad01eea166c53416be25fe46269c97fe27c82af")
         self.assertTrue(result["x64"]["url"].endswith("-linux-x64.tar.gz"))
         self.assertEqual(result["x64"]["outputHash"],
-                         "64e0f8446d3f618b157d4e5a0a6808ab3c8bf1a1b3e44eab3100e554be05e5d7")
+                         "fa7dac81fc43fe23a0fca9aff1dfbbd3aee1c34de8081a5c3055246153ced0d2")
         self.assertTrue(result["arm"]["dontFixup"])
         self.assertTrue(result["x64"]["dontFixup"])
         for package in ("t3-cli", "t3-code"):
