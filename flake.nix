@@ -48,14 +48,6 @@
       url = "github:matifuentes2/pi-codex-goal/4724cd8bd4843247169e871480a6abc259b7d5ab";
       flake = false;
     };
-    pi-parallel-go-pr-herdr = {
-      url = "github:matifuentes2/pi-parallel-go-pr-herdr";
-      flake = false;
-    };
-    pi-execution-time = {
-      url = "github:lukaspanni/pi-execution-time/eec587204b678f740f44c0cd77d12f156a136bb6";
-      flake = false;
-    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -86,8 +78,6 @@
       herdr-collie,
       mcp-nixos,
       pi-codex-goal,
-      pi-parallel-go-pr-herdr,
-      pi-execution-time,
       sops-nix,
       home-manager,
       hyprland,
@@ -113,8 +103,6 @@
           mcp-nixos
           nixpkgs-unstable
           pi-codex-goal
-          pi-parallel-go-pr-herdr
-          pi-execution-time
           ;
       };
 
@@ -136,8 +124,6 @@
             nixpkgs-unstable
             herdr-collie
             pi-codex-goal
-            pi-parallel-go-pr-herdr
-            pi-execution-time
             ;
         };
     in

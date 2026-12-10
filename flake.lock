@@ -752,39 +752,6 @@
         "type": "github"
       }
     },
-    "pi-execution-time": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793517710,
-        "narHash": "sha256-KAT/rMeMYHZjc11Zu+9rZN79LSyavJEBuhlsG75Gqoc=",
-        "owner": "lukaspanni",
-        "repo": "pi-execution-time",
-        "rev": "eec587204b678f740f44c0cd77d12f156a136bb6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lukaspanni",
-        "repo": "pi-execution-time",
-        "rev": "eec587204b678f740f44c0cd77d12f156a136bb6",
-        "type": "github"
-      }
-    },
-    "pi-parallel-go-pr-herdr": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1786998360,
-        "narHash": "sha256-+ZOSZp48XiwWn6ZkkncaQzq648AgOPdjh7pObcuAq08=",
-        "owner": "matifuentes2",
-        "repo": "pi-parallel-go-pr-herdr",
-        "rev": "7f6ecea93bb7264cbdf9d4030fe349820f304230",
-        "type": "github"
-      },
-      "original": {
-        "owner": "matifuentes2",
-        "repo": "pi-parallel-go-pr-herdr",
-        "type": "github"
-      }
-    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -825,8 +792,6 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "pi-codex-goal": "pi-codex-goal",
-        "pi-execution-time": "pi-execution-time",
-        "pi-parallel-go-pr-herdr": "pi-parallel-go-pr-herdr",
         "sops-nix": "sops-nix"
       }
     },

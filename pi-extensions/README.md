@@ -29,7 +29,7 @@ can legitimately invalidate more packages.
    Review the diff; keep `bundledDependencies` and remove npm's duplicate
    `bundleDependencies` alias if it adds one to the manifest. Pi's peer APIs are
    supplied by Nix; any other required runtime peer must be an explicit pinned
-   dependency (e.g. Ollama's legacy `@sinclair/typebox`).
+   dependency.
 3. Add/update the package's `npmDepsHash` in `packages/pi-extensions.nix` using
    `prefetch-npm-deps pi-extensions/<name>/package-lock.json`. Add a bundling
    entry only if needed. Native dependencies still build in Nix's sandbox;
@@ -42,7 +42,7 @@ can legitimately invalidate more packages.
 5. Track new files so flakes can see them, then validate just the new package:
 
    ```sh
-   nix build --no-link .#pi-extension-pi-ollama-cloud  # replace the name
+   nix build --no-link .#pi-extension-pi-vim  # replace the name
    nix build --no-link .#pi-extensions              # all enabled registrations
    python3 tests/test-pi-extension-isolation.py
    bun tests/pi-extensions-smoke.mjs "$(nix build --no-link --print-out-paths .#pi-extensions)"

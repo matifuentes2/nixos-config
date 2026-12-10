@@ -29,17 +29,14 @@ class ExtensionIsolation(unittest.TestCase):
                     tools = import MODULE {
                       inherit pkgs;
                       inherit (pkgs) lib;
-                      inherit (f.inputs) nixpkgs-unstable herdr-collie
-                        pi-codex-goal pi-parallel-go-pr-herdr
-                        pi-execution-time;
+                      inherit (f.inputs) nixpkgs-unstable herdr-collie pi-codex-goal;
                     };
                   in {
                     registration = tools.piExtensions.drvPath;
                     contextNative = tools.piExtensionPackages.context-mode.unpatchedPackage.drvPath;
                     packages = builtins.mapAttrs (_: p: p.drvPath) tools.piExtensionPackages;
                     consumers = map (p: p.drvPath) [ tools.chromeDevtoolsMcp
-                      tools.piCodexGoalPackage tools.piParallelGoPrHerdrPackage
-                      tools.prReviewGate tools.piExecutionTimePackage ];
+                      tools.piCodexGoalPackage tools.prReviewGate ];
                   }
                 '''.replace("REPOSITORY", json.dumps(str(REPO))).replace(
                     "MODULE", str(root / "packages/home-tools.nix")
@@ -52,7 +49,7 @@ class ExtensionIsolation(unittest.TestCase):
             baseline = evaluate()
             registry_path = root / "pi-extensions/package.json"
             registry = json.loads(registry_path.read_text())
-            registry["pi"]["extensions"].remove("node_modules/pi-ollama-cloud/index.ts")
+            registry["pi"]["extensions"].remove("node_modules/pi-web-access/index.ts")
             registry_path.write_text(json.dumps(registry))
             removed = evaluate()
             self.assertNotEqual(baseline["registration"], removed["registration"])
@@ -64,18 +61,18 @@ class ExtensionIsolation(unittest.TestCase):
             self.assertEqual(baseline, evaluate())
 
             # A real per-package source change invalidates exactly that package.
-            package_path = root / "pi-extensions/pi-ollama-cloud/package.json"
+            package_path = root / "pi-extensions/pi-web-access/package.json"
             package = json.loads(package_path.read_text())
             package["description"] = "Isolation test source change"
             package_path.write_text(json.dumps(package))
             changed = evaluate()
             affected = [name for name in baseline["packages"]
                         if baseline["packages"][name] != changed["packages"][name]]
-            self.assertEqual(affected, ["pi-ollama-cloud"])
+            self.assertEqual(affected, ["pi-web-access"])
             self.assertEqual(baseline["consumers"], changed["consumers"])
             print(f"Registration removal/addition: {len(baseline['packages'])} packages and "
                   f"{len(baseline['consumers'])} consumers unchanged.")
-            print("Ollama source edit: only Ollama and its registration change.")
+            print("Web access source edit: only web access and its registration change.")
 
             renderer = root / "pi-extensions/context-mode/live-tools.mjs"
             renderer.write_text(renderer.read_text() + "\n// Isolation test renderer edit\n")

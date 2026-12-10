@@ -4,8 +4,6 @@
   nixpkgs-unstable,
   herdr-collie,
   pi-codex-goal,
-  pi-parallel-go-pr-herdr,
-  pi-execution-time,
 }:
 
 let
@@ -264,8 +262,6 @@ let
 
   # Descriptive output names preserve package provenance in Pi's registry.
   piCodexGoalPackage = mkPiExtensionPackage "pi-codex-goal" pi-codex-goal;
-  piParallelGoPrHerdrPackage = mkPiExtensionPackage "pi-parallel-go-pr-herdr" pi-parallel-go-pr-herdr;
-  piExecutionTimePackage = mkPiExtensionPackage "pi-execution-time" pi-execution-time;
 
   # Deterministic completion gate used by the shared pr-review-goal skill.
   prReviewGate = pkgs.writeShellApplication {
@@ -307,8 +303,6 @@ in
     piExtensions
     piExtensionPackages
     piCodexGoalPackage
-    piParallelGoPrHerdrPackage
-    piExecutionTimePackage
     prReviewGate
     ;
 }
