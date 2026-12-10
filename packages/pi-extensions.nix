@@ -75,14 +75,11 @@ let
           ];
       };
     };
-    pi-ollama-cloud.npmDepsHash = "sha256-SqlCiuG3me6qSq5U/aXaz58OM1j2kpxEATe6oc31lDA=";
-    pi-subagents.npmDepsHash = "sha256-WsI/vZKPJIOd9Sv5qteid7uu3X4LQDsWsvBu8WzXfhs=";
     pi-vim = {
       npmDepsHash = "sha256-asv7nv8IXfL5dm7OuTP8Ru+ozfsbPh66FfJuZHKxEYc=";
       bundle = "index.ts";
     };
-    # These remain unbundled: web-access lazily loads optional extractors, and
-    # subagents resolves background helper scripts relative to its source files.
+    # Web access lazily loads optional extractors, so leave it unbundled.
     pi-web-access.npmDepsHash = "sha256-cwk8NAwpoikxKCotNOeXj8Xyak+RPY23JU42ydvnBpE=";
     pi-zentui = {
       npmDepsHash = "sha256-1aFUfLTj6HUcCkEt+1DKRJ4k3HbrssJ6Z8HIkVKR/o0=";

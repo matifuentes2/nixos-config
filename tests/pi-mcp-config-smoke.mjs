@@ -35,7 +35,7 @@ try {
   assert.deepEqual(loaded.errors, []);
   // Desktop hosts (Linux desktops, macOS) add Cua Driver; WSL2 does not.
   const names = loaded.servers.map(server => server.name).filter(name => name !== "cua-driver").sort();
-  assert.deepEqual(names, ["chrome-devtools", "nixos", "playwright"]);
+  assert.deepEqual(names, ["chrome-devtools", "nixos"]);
   for (const server of Object.values(JSON.parse(readFileSync(mcpPath, "utf8")).mcpServers)) {
     assert(!("lifecycle" in server), "Remove adapter-only lifecycle settings");
   }

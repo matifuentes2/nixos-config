@@ -9,14 +9,6 @@
     ./cua-driver.nix
   ];
 
-  # Chrome's supported per-user external-extension manifest requests the
-  # official Web Store extension. Chrome still requires user confirmation;
-  # do not bypass it or store an approval-bypass token in the Nix store.
-  home.file."Library/Application Support/Google/Chrome/External Extensions/mmlmfjhmonkocbjadbfplnigmagldckm.json".text =
-    builtins.toJSON {
-      external_update_url = "https://clients2.google.com/service/update2/crx";
-    };
-
   # Clear completion state once when activating a generation. Deleting it from
   # every interactive shell startup would disable zsh's completion cache and
   # unnecessarily slow down new terminals.

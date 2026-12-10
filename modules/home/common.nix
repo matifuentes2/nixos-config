@@ -8,8 +8,6 @@
   herdr-collie,
   mcp-nixos,
   pi-codex-goal,
-  pi-parallel-go-pr-herdr,
-  pi-execution-time,
   enableCollie ? true,
   enableCollieService ? false,
   ...
@@ -25,8 +23,6 @@ let
       nixpkgs-unstable
       herdr-collie
       pi-codex-goal
-      pi-parallel-go-pr-herdr
-      pi-execution-time
       ;
   };
   inherit (homeTools)
@@ -38,12 +34,8 @@ let
     piVersion
     piExtensions
     piCodexGoalPackage
-    piParallelGoPrHerdrPackage
-    piExecutionTimePackage
     prReviewGate
     ;
-
-  playwrightMcp = import ../../packages/playwright-mcp.nix { inherit lib pkgs; };
 
   collieConfigDir = "${config.home.homeDirectory}/.config/herdr/plugins/config/herdr.collie";
   # The encrypted dotenv is shared with the Raspberry Pi and therefore contains
@@ -106,7 +98,6 @@ in
     worktrunkPackage
     pi
     chromeDevtoolsMcp
-    playwrightMcp
     prReviewGate
     herdrPackage
     mcp-nixos.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -311,37 +302,6 @@ in
       theme = "dark";
       # Model/provider selection belongs to the session, not shared host config.
       defaultThinkingLevel = "medium";
-      subagents.agentOverrides = {
-        scout = {
-          thinking = "high";
-          defaultContext = "fresh";
-        };
-        worker = {
-          thinking = "medium";
-          defaultContext = "fresh";
-        };
-        reviewer = {
-          thinking = "medium";
-          defaultContext = "fresh";
-        };
-        delegate = {
-          defaultContext = "fresh";
-        };
-        researcher = {
-          thinking = "medium";
-          defaultContext = "fresh";
-        };
-        weighted-security-reviewer = {
-          thinking = "medium";
-        };
-        evidence-auditor = {
-          thinking = "medium";
-        };
-        oracle = {
-          thinking = "high";
-          defaultContext = "fork";
-        };
-      };
       # Preserve the existing compaction token budget across model changes.
       compaction = {
         enabled = true;
@@ -351,8 +311,6 @@ in
       packages = [
         "${piExtensions}"
         "${piCodexGoalPackage}"
-        "${piParallelGoPrHerdrPackage}"
-        "${piExecutionTimePackage}"
       ];
     };
   };
@@ -394,10 +352,6 @@ in
   # MCP servers shared by every host; ./pi-mcp.nix writes ~/.pi/agent/mcp.json.
   # Desktop-only servers (Cua Driver) are added by ./cua-driver.nix.
   pi.mcpServers = {
-    playwright = {
-      command = lib.getExe playwrightMcp;
-      args = [ "--extension" ];
-    };
     chrome-devtools = {
       command = lib.getExe chromeDevtoolsMcp;
       args = [ ];

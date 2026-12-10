@@ -222,10 +222,8 @@ and no fixes were needed.
 - Drive the page with `preview_snapshot` locators (`aria-ref=...`),
   `preview_act`, `preview_wait_for` and `preview_evaluate`. Close the tab you
   opened with `t3_preview_close` when you are done.
-- Do not use the Playwright MCP, chrome-devtools MCP, Claude in Chrome or
-  another browser for this loop unless the user explicitly asks. A test suite
-  the repository requires still runs with its own prescribed harness and
-  command.
+- Use another browser for this loop only when the user explicitly asks. Run
+  any required repository test suite with its prescribed harness and command.
 - If preview tools are unavailable, or two preview calls fail on the same step,
   that is a setup blocker. Report the error, keep the check pending, and never
   count it as passed or as a product defect.
