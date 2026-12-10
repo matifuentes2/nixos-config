@@ -22,7 +22,7 @@ the run. There is never a fallback to another model.
 | --- | --- | --- |
 | Fresh independent reviewers | `delegate_task` (`role: review`, `isolation: worktree`), one reviewer by default; above ~10,000 reviewable lines, up to 4 feature-cut sections in parallel plus a contract-focused integration pass | The Pi goal host's `pi --print` reviewer subprocesses |
 | Waiting for CI, comments and conflicts | `link_pull_request` + `watch_pull_request` wakes the thread | `/goal` continuation turns and manual polling |
-| Runtime and UI validation | The built-in preview browser (`preview_*`), with no Playwright fallback | Playwright MCP extension mode |
+| Runtime and UI validation | The built-in preview browser (`preview_*`) | External browser MCP for runtime validation |
 | Visibility | Reviewer child threads and the linked PR show in the T3 UI | `get_goal` review progress records |
 
 Each reviewer gets its own worktree at the parent's commit. It cannot modify

@@ -37,8 +37,6 @@ let
     prReviewGate
     ;
 
-  playwrightMcp = import ../../packages/playwright-mcp.nix { inherit lib pkgs; };
-
   collieConfigDir = "${config.home.homeDirectory}/.config/herdr/plugins/config/herdr.collie";
   # The encrypted dotenv is shared with the Raspberry Pi and therefore contains
   # that host's allowlisted MagicDNS name. Resolve this host's name at runtime
@@ -100,7 +98,6 @@ in
     worktrunkPackage
     pi
     chromeDevtoolsMcp
-    playwrightMcp
     prReviewGate
     herdrPackage
     mcp-nixos.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -355,10 +352,6 @@ in
   # MCP servers shared by every host; ./pi-mcp.nix writes ~/.pi/agent/mcp.json.
   # Desktop-only servers (Cua Driver) are added by ./cua-driver.nix.
   pi.mcpServers = {
-    playwright = {
-      command = lib.getExe playwrightMcp;
-      args = [ "--extension" ];
-    };
     chrome-devtools = {
       command = lib.getExe chromeDevtoolsMcp;
       args = [ ];
