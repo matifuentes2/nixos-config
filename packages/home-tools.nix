@@ -49,7 +49,7 @@ let
       mainProgram = "mise";
     };
   };
-  piVersion = "1.8.0";
+  piVersion = "1.9.1";
   bunVersion = "1.4.0";
   bunSources = {
     "aarch64-darwin" = pkgs.fetchurl {
@@ -188,7 +188,7 @@ let
         owner = "earendil-works";
         repo = "pi";
         tag = "v${piVersion}";
-        hash = "sha256-2ED0qTKjbaIRfHq5Y8Rj72gGQHsTWwtDz3/cT5MwHc0=";
+        hash = "sha256-5YdBrtbIxbu39/wpbaUir3T+KinU9EXUX0ITymLch8o=";
       };
     in
     unstable.pi-coding-agent.overrideAttrs (_old: {
@@ -196,11 +196,11 @@ let
       inherit src;
       npmDeps = pkgs.fetchNpmDeps {
         inherit src;
-        hash = "sha256-Sl3iRL7kaEJZ7zOJV1iZarUYyw0wqAD+VrmXWK0mmC8=";
+        hash = "sha256-aSBsiTHZvJSsQvSUkab/vhpJUoX+zodzHWwh2/CEMHg=";
       };
       modelData = pkgs.fetchurl {
         url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${piVersion}.tgz";
-        hash = "sha256-X4sAL/Djj9e21GN8S8BmC6XQuDNQIBMmOCf9n0COvLw=";
+        hash = "sha256-g6nEUD3E9G5CdRO8gL57Y9APTB9/Rl+9nTB8YlN0XXU=";
       };
 
       # Pi 1.x reorganized its workspaces and CLI bundle. Build offline using
