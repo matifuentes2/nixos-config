@@ -282,10 +282,12 @@ in
   # Start Claude Code without permission prompts; only use in trusted environments.
   home.file.".claude/settings.json" = {
     force = true;
-    text = builtins.toJSON {
-      theme = "dark";
-      permissions.defaultMode = "bypassPermissions";
-    };
+    text = builtins.toJSON (
+      {
+        permissions.defaultMode = "bypassPermissions";
+      }
+      // lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) { theme = "dark"; }
+    );
   };
 
   # Pi loads a cheap registration manifest pointing to independently built

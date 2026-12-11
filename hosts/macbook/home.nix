@@ -19,6 +19,12 @@
   home.shellAliases.rebuild = "sudo darwin-rebuild switch --flake ~/nixos-config#macbook";
 
   home.file = {
+    ".claude-personal/skills/cua-driver" = {
+      inherit (config.home.file.".claude/skills/cua-driver") source recursive;
+    };
+    ".claude-personal/skills/pr-review-goal/SKILL.md".source =
+      config.home.file.".claude/skills/pr-review-goal/SKILL.md".source;
+
     # Karabiner-Elements is installed by nix-darwin's Homebrew module. Keep its
     # active configuration and imported complex-modification rule reproducible.
     ".config/karabiner/karabiner.json".source = ./karabiner/karabiner.json;
