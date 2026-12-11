@@ -3,4 +3,5 @@
 -- Add any additional options here
 vim.g.signcolumn = "yes"
 vim.g.lazyvim_python_lsp = "basedpyright"
+vim.g.lazyvim_eslint_auto_format = false
 vim.g.autoformat = false

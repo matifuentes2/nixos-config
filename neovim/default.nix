@@ -98,11 +98,25 @@ let
     ]
   );
 
-  # nixpkgs exposes parsers and queries as plugin dependencies. Merge them into
-  # the directory handed to lazy.nvim so they enter the runtime path together.
+  # Include transitive dependencies such as the shared ECMA and JSX queries.
+  # Lazy loads this directory directly, bypassing Nix's Vim plugin loader.
+  treesitterRuntime = builtins.genericClosure {
+    startSet = [
+      {
+        key = treesitterWithDependencies.outPath;
+        plugin = treesitterWithDependencies;
+      }
+    ];
+    operator =
+      { plugin, ... }:
+      map (dependency: {
+        key = dependency.outPath;
+        plugin = dependency;
+      }) (plugin.dependencies or [ ]);
+  };
   treesitter = pkgs.symlinkJoin {
     name = "nvim-treesitter-with-parsers";
-    paths = [ treesitterWithDependencies ] ++ treesitterWithDependencies.dependencies;
+    paths = map (entry: entry.plugin) treesitterRuntime;
   };
 
   # Lazy still owns plugin configuration and lazy-loading, but every source is
