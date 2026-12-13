@@ -9,17 +9,17 @@
 
 let
   pname = "t3-code";
-  version = "0.1.15";
+  version = "0.1.16";
   release =
     if stdenv.hostPlatform.isAarch64 then
       {
         arch = "arm64";
-        hash = "sha256-OY10Hzxqqltus6CfzV7xKh/Aop4NeZDBo9L59U5cT78=";
+        hash = "sha256-NZ+ZC/+MlWC6qtzIg8LFUk0sUBSzdnRARLTc4LPDx/k=";
       }
     else
       {
         arch = "x86_64";
-        hash = "sha256-rgdPSRFqAxLxQnS77RQONukf0ftNP/aHlZcP6cJzM6k=";
+        hash = "sha256-oqwwCLMzUkfsCX0+CdCMr0POcYf9QPRvkw8NTkMTyN4=";
       };
   desktopItem = makeDesktopItem {
     name = pname;
