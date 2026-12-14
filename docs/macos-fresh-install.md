@@ -59,6 +59,20 @@ extension and VPN configuration to be approved by hand. After the first
 activation, open Tailscale, approve both prompts, and sign in. Enrollment state
 stays on the Mac and is never tracked here.
 
+## Install Mac App Store apps
+
+Amphetamine is only available from the Mac App Store, so activation installs it
+with `mas`. Activation continues without it when the App Store is not signed
+in or the Apple Account has never obtained the app. In that case, sign in to
+the App Store and obtain it once:
+
+```sh
+mas get 937984704
+```
+
+Later activations, including those on a new Mac with the same Apple Account
+signed in, install it automatically. They also update installed App Store apps.
+
 ## Rerun after an interruption
 
 Run the same command again. An existing `~/nixos-config` is reused as long as
