@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   username,
   ...
 }:
@@ -36,6 +37,26 @@
       run mv -f "$karabiner_target.nix-new" "$karabiner_target"
     fi
   '';
+
+  # Authenticate GitHub HTTPS remotes with the GitHub CLI login. The token stays
+  # in the macOS keychain; a fresh install only needs `gh auth login` once.
+  home.packages = [ pkgs.gh ];
+  programs.git = {
+    enable = true;
+    settings.credential =
+      lib.genAttrs
+        [
+          "https://github.com"
+          "https://gist.github.com"
+        ]
+        (_: {
+          # The empty entry clears the system-wide osxkeychain helper.
+          helper = [
+            ""
+            "!${lib.getExe pkgs.gh} auth git-credential"
+          ];
+        });
+  };
 
   home.file = {
     # Karabiner-Elements is installed by nix-darwin's Homebrew module. Keep its
