@@ -52,6 +52,13 @@ Review and retain the `flake.lock` changes so the updated Homebrew version is
 reproducible. Updating `nix-homebrew` also updates its pinned `brew-src` input;
 there is no need to update unrelated flake inputs.
 
+## Connect Tailscale
+
+The `tailscale-app` cask installs the app, but macOS requires its system
+extension and VPN configuration to be approved by hand. After the first
+activation, open Tailscale, approve both prompts, and sign in. Enrollment state
+stays on the Mac and is never tracked here.
+
 ## Rerun after an interruption
 
 Run the same command again. An existing `~/nixos-config` is reused as long as
