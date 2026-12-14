@@ -243,6 +243,22 @@
         "type": "github"
       }
     },
+    "homebrew-notproton": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797040723,
+        "narHash": "sha256-LO2VpjyXHkpZiPFITeg6t9KB+hiZrdl7d5IHiQx17fo=",
+        "owner": "NotProtonNot",
+        "repo": "homebrew-notproton",
+        "rev": "4f279a1c992ca198b5ccc5d2d468d69fa722dd00",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NotProtonNot",
+        "repo": "homebrew-notproton",
+        "type": "github"
+      }
+    },
     "hyprcursor": {
       "inputs": {
         "hyprlang": [
@@ -767,6 +783,7 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-notproton": "homebrew-notproton",
         "hyprland": "hyprland",
         "mcp-nixos": "mcp-nixos",
         "nix-darwin": "nix-darwin",

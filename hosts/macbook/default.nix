@@ -2,6 +2,7 @@
   config,
   homebrew-cask,
   homebrew-core,
+  homebrew-notproton,
   lib,
   pkgs,
   username,
@@ -94,6 +95,12 @@ in
       cleanup_legacy_pi_prefix "$node_prefix"
     done
 
+    # NotProton is not signed with an Apple Developer ID, so its cask requires
+    # clearing the quarantine flag before Gatekeeper lets it open.
+    if [[ -d /Applications/NotProton.app ]]; then
+      /usr/bin/xattr -dr com.apple.quarantine /Applications/NotProton.app || true
+    fi
+
     # Cua Driver (Pi computer use) only trusts its daemon and Accessibility/
     # Screen Recording grants at /Applications/CuaDriver.app. No Homebrew cask
     # exists, so install the pinned, Developer ID-signed bundle from the store
@@ -130,6 +137,7 @@ in
     taps = {
       "homebrew/homebrew-core" = homebrew-core;
       "homebrew/homebrew-cask" = homebrew-cask;
+      "notprotonnot/homebrew-notproton" = homebrew-notproton;
     };
     mutableTaps = false;
   };
@@ -154,9 +162,11 @@ in
       "hiddenbar"
       "karabiner-elements"
       "kitty"
+      "notprotonnot/notproton/notproton"
       "raycast"
       "rectangle"
       "rustdesk"
+      "steam"
       {
         name = "t3-code";
         greedy = true;
