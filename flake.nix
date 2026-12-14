@@ -25,10 +25,6 @@
       url = "github:homebrew/homebrew-cask";
       flake = false;
     };
-    homebrew-orca = {
-      url = "github:stablyai/homebrew-orca";
-      flake = false;
-    };
     herdr = {
       url = "github:herdrdev/herdr/v0.9.1";
       # Source assets only; the executable comes from a pinned release binary.
@@ -72,7 +68,6 @@
       nix-homebrew,
       homebrew-core,
       homebrew-cask,
-      homebrew-orca,
       herdr,
       herdr-worktrunk,
       herdr-collie,
@@ -332,7 +327,6 @@
           inherit
             homebrew-core
             homebrew-cask
-            homebrew-orca
             ;
         };
         modules = [
