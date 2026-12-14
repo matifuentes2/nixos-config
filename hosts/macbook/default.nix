@@ -166,6 +166,14 @@ in
     ];
   };
 
+  # Amphetamine is only distributed through the Mac App Store. Use this module
+  # rather than homebrew.masApps: a missing App Store sign-in fails Homebrew
+  # Bundle and aborts activation, while this step only reports the error.
+  programs.mas = {
+    enable = true;
+    packages.Amphetamine = 937984704;
+  };
+
   # The tailscale-app cask ships its CLI inside the app bundle without putting
   # it on PATH. Tools such as T3 Code look up `tailscale` on PATH, so expose a
   # wrapper that always matches the installed app's version.
