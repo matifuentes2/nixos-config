@@ -156,6 +156,7 @@ in
       "kitty"
       "raycast"
       "rectangle"
+      "rustdesk"
       {
         name = "t3-code";
         greedy = true;
