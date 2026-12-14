@@ -2,7 +2,6 @@
   config,
   homebrew-cask,
   homebrew-core,
-  homebrew-orca,
   lib,
   pkgs,
   username,
@@ -131,7 +130,6 @@ in
     taps = {
       "homebrew/homebrew-core" = homebrew-core;
       "homebrew/homebrew-cask" = homebrew-cask;
-      "stablyai/homebrew-orca" = homebrew-orca;
     };
     mutableTaps = false;
   };
@@ -158,7 +156,6 @@ in
       "kitty"
       "raycast"
       "rectangle"
-      "stablyai/orca/orca"
       {
         name = "t3-code";
         greedy = true;
