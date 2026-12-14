@@ -166,6 +166,16 @@ in
     ];
   };
 
+  # The tailscale-app cask ships its CLI inside the app bundle without putting
+  # it on PATH. Tools such as T3 Code look up `tailscale` on PATH, so expose a
+  # wrapper that always matches the installed app's version.
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "tailscale" ''
+      export TAILSCALE_BE_CLI=1
+      exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"
+    '')
+  ];
+
   fonts.packages = [ pkgs.jetbrains-mono ];
 
   # Keep this value when upgrading nix-darwin; it controls compatibility
