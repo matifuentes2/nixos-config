@@ -160,6 +160,7 @@ in
         name = "t3-code";
         greedy = true;
       }
+      "tailscale-app"
       "whatsapp"
     ];
   };
