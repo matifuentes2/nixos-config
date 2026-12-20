@@ -21,7 +21,7 @@ const registry = settings.packages.find(source => {
 assert(registry, "Missing extension registry");
 const manifest = JSON.parse(readFileSync(join(registry, "package.json"), "utf8"));
 assert(!JSON.stringify(manifest).includes("pi-mcp-adapter"), "Remove the competing /mcp owner");
-const extensionRoot = realpathSync(join(registry, "node_modules/context-mode"));
+const extensionRoot = realpathSync(join(registry, "node_modules/pi-web-access"));
 const pi = realpathSync(join(dirname(extensionRoot), "@earendil-works/pi-coding-agent"));
 const temporary = mkdtempSync(join(tmpdir(), "pi-mcp-config-smoke-"));
 process.env.PI_CODING_AGENT_DIR = temporary;

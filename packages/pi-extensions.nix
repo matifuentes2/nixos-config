@@ -60,21 +60,6 @@ let
 
   nativePackages = lib.mapAttrs mkPackage {
     chrome-devtools-mcp.npmDepsHash = "sha256-/AdABlMiXTO8oQKmnfRYxZfGNgII5b6noJiDqKvH5/w=";
-    context-mode = {
-      npmDepsHash = "sha256-87YNIRX3TUYMemA/LdTB35LvjKO8UfepAHS02LAyPGU=";
-      # Keep UI-only edits out of npm's source hash/native SQLite rebuild.
-      source = builtins.path {
-        path = ../pi-extensions/context-mode;
-        name = "context-mode";
-        filter =
-          path: type:
-          type == "directory"
-          || builtins.elem (baseNameOf path) [
-            "package.json"
-            "package-lock.json"
-          ];
-      };
-    };
     pi-vim = {
       npmDepsHash = "sha256-asv7nv8IXfL5dm7OuTP8Ru+ozfsbPh66FfJuZHKxEYc=";
       bundle = "index.ts";
@@ -87,25 +72,7 @@ let
     };
   };
 
-  packages = nativePackages // {
-    context-mode =
-      pkgs.runCommand "context-mode-live-tools"
-        {
-          passthru = {
-            inherit (nativePackages.context-mode) packageRoot;
-            unpatchedPackage = nativePackages.context-mode;
-          };
-        }
-        ''
-          # Copy real files: symlinking extension.js would resolve imports back into
-          # the unpatched package. Native dependencies are reused, not recompiled.
-          cp -a ${nativePackages.context-mode}/. "$out/"
-          modules="$out/lib/node_modules/context-mode-package/node_modules"
-          chmod -R u+w "$modules/context-mode/pi"
-          patch -d "$modules/context-mode" -p1 < ${../pi-extensions/context-mode/live-tools.patch}
-          cp ${../pi-extensions/context-mode/live-tools.mjs} "$modules/context-mode/pi/live-tools.mjs"
-        '';
-  };
+  packages = nativePackages;
 
   # Registration is a cheap manifest + symlinks, not an npm build. Disabled
   # packages are not referenced by this derivation, even if still defined above.

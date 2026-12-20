@@ -228,11 +228,6 @@
                 python3 ${./tests/test-pr-review-gate.py} ${./scripts/pr-review-gate.sh}
                 touch "$out"
               '';
-          pi-context-state = pkgs.runCommand "pi-context-state" { } ''
-            ${nixpkgs.lib.getExe pkgs.nodejs_24} ${./tests/context-mode-state.mjs} \
-              ${homeTools.piExtensionPackages.context-mode}/${homeTools.piExtensionPackages.context-mode.packageRoot}
-            touch "$out"
-          '';
           pi-goal-lifecycle = pkgs.runCommand "pi-goal-lifecycle" { } ''
             ${nixpkgs.lib.getExe pkgs.nodejs_24} ${./tests/pi-goal-lifecycle-smoke.mjs} \
               ${homeTools.piCodexGoalPackage}
