@@ -88,29 +88,6 @@ updating that fork, commit both source changes and rebuilt `dist` files, then
 update `flake.lock` to the validated revision. Patching a mutable Pi install
 does not update this configuration.
 
-## Context-mode running-call visibility
-
-`context-mode` 2.0.0 bundles its Pi adapter in `pi/index.js` and uses Node’s built-in SQLite. The tracked patch adds the local renderers and elapsed-time wrapper to its direct tool handlers. Cancellation is forwarded to the upstream handler. The npm source contains only the manifest and lockfile, so UI edits reuse the package build. Review the version-specific patch on every upstream update.
-
-Running calls show their language and submitted code (or file/batch arguments)
-immediately. Collapsed cards preview four lines; expanding shows all arguments
-and results. Long lines wrap, terminal control sequences are stripped, and a
-UI-only heartbeat shows elapsed time even for silent commands. Compressed
-model-facing results are unchanged. Batch commands are a submitted plan, **not**
-a claim about which subprocess is currently running. Cancellation stops heartbeat updates and reaches the upstream handler.
-
-Validate the installed UI helpers with silent mock handlers (no model requests
-or network needed):
-
-```sh
-package=$(nix build --no-link --print-out-paths .#pi-extension-context-mode)
-node tests/context-mode-live-tools.mjs \
-  "$package/lib/node_modules/context-mode-package/node_modules/context-mode"
-```
-
-After rebuilding the host, use `/reload` in Pi or start a new Pi session to load
-the new renderers. Already running calls keep their original implementation.
-
 Finally rebuild the host to activate the new registry. This still requires Nix
 and Home Manager evaluation/activation; splitting packages does not eliminate
 those costs. The first migration from the old monolithic bundle builds each

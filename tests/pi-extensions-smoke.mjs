@@ -1,7 +1,6 @@
 // Run with the packaged Bun: bun tests/pi-extensions-smoke.mjs <registry> [git-package ...]
 // Uses temporary Pi state; never sends a model request or runs session hooks.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -40,15 +39,8 @@ try {
   assert.deepEqual(loaded.errors, []);
   assert.equal(loaded.extensions.length, files.length);
 
-  // Context-mode 2 uses Node built-in SQLite instead of a native npm addon.
-  execFileSync(process.env.PI_TEST_NODE || "node", ["--input-type=commonjs", "-e", `
-    const { DatabaseSync: Database } = require('node:sqlite');
-    const db = new Database(':memory:');
-    require('node:assert/strict').equal(db.prepare('select 42 as answer').get().answer, 42);
-    db.close();
-  `], { stdio: "pipe" });
   assert(!names.includes("pi-mcp-adapter"), "Native MCP must not be replaced by pi-mcp-adapter");
-  console.log(`Loaded ${files.length} extensions; all resources and shared Pi APIs present; native SQLite passed.`);
+  console.log(`Loaded ${files.length} extensions; all resources and shared Pi APIs present.`);
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }

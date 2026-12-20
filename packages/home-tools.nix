@@ -228,8 +228,6 @@ let
       '';
     });
 
-  # context-mode uses node:sqlite. Bun 1.4.0 passes its API probe but fails
-  # database migrations with disk I/O errors; use the pinned Node 24 runtime.
   pi = pkgs.writeShellApplication {
     name = "pi";
     runtimeInputs = [

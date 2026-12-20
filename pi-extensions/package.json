@@ -4,13 +4,9 @@
   "private": true,
   "pi": {
     "extensions": [
-      "node_modules/context-mode/pi/index.js",
       "node_modules/pi-vim/index.bundle.mjs",
       "node_modules/pi-web-access/index.ts",
       "node_modules/pi-zentui/index.bundle.mjs"
-    ],
-    "skills": [
-      "node_modules/context-mode/pi/skills"
     ]
   }
 }
