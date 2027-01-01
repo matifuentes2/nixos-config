@@ -2,16 +2,16 @@
 
 {
   # Pin the same upstream release on every host. Checksums come from
-  # https://downloads.claude.ai/claude-code-releases/2.1.346/manifest.json.
+  # https://downloads.claude.ai/claude-code-releases/2.1.358/manifest.json.
   nixpkgs.overlays = [
     (final: prev: {
       claude-code = prev.claude-code.override {
         manifest = {
-          version = "2.1.346";
+          version = "2.1.358";
           platforms = {
-            darwin-arm64.checksum = "65f4f3b6c732e4207d2aec33a56242f7d56174de531c76ac7ac5af402dc62136";
-            linux-arm64.checksum = "da5e5a2b886c5d1322ceaeb7f187007f7fb43bed5420e570d8de7f136d2f9efb";
-            linux-x64.checksum = "b76dfbed1b73751a5485bb8d44ea15325854909ac82010a77143b6210c220d06";
+            darwin-arm64.checksum = "82c0947e258f28cc8531d6d37fb367f06f2731c9bc06368a54038250c34b8d89";
+            linux-arm64.checksum = "8e28298e689f84b8fbe66f09ecf9acade601a50383a2bf4631bb33dd1c21c401";
+            linux-x64.checksum = "b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5";
           };
         };
       };
